@@ -1,0 +1,7 @@
+rule,order_id,detail
+test_excluded,KO-TEST1,TEST ORDER do not ship
+duplicate_dropped,KO-10301,exact duplicate row
+price_cleaned,KO-10700,'$6.00' -> 6.00
+status_normalised,KO-10900,' Completed ' -> 'completed'
+qty_imputed,KO-11100,qty '' -> 1 (line had price and no discount; 1 is the modal qty)
+timestamp_fixed,KO-11300,"timestamp '11/14/2026 08:47 PM' parsed as %m/%d/%Y %I:%M %p, assumed ET"

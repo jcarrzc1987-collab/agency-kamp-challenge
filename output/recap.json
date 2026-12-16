@@ -1,0 +1,511 @@
+{
+  "summary": {
+    "rows_in_file": 2002,
+    "completed_orders": 1801,
+    "cancelled_orders": 111,
+    "refunded_orders": 88,
+    "net_gmv": 42130.45,
+    "gross_before_discounts": 43023.0,
+    "discounts": 892.55,
+    "cancelled_value": 2519.9,
+    "refunded_value": 2582.6,
+    "placed_gmv_incl_cancel_refund": 47232.95,
+    "units": 2586,
+    "buyers": 1010,
+    "aov": 23.39
+  },
+  "blocks": [
+    {
+      "i": 0,
+      "start": "19:00",
+      "end": "19:10",
+      "gmv": 1468.5,
+      "orders": 63,
+      "units": 88,
+      "discount": 13.5,
+      "lost_cancel": 162.0,
+      "lost_refund": 29.1,
+      "by_product": {
+        "Chunky Yarn 6 Pack": 352.0,
+        "Watercolor Pan Kit": 336.0,
+        "Glitter Gel Pen Set (24 ct)": 235.2,
+        "Mini Easel Bundle": 170.0,
+        "Washi Tape Mega Pack": 115.2,
+        "Paint Marker 12 Pack": 107.2,
+        "Embroidery Starter Kit": 95.0,
+        "Sticker Sheet Grab Bag": 57.9
+      }
+    },
+    {
+      "i": 1,
+      "start": "19:10",
+      "end": "19:20",
+      "gmv": 2308.9,
+      "orders": 110,
+      "units": 155,
+      "discount": 27.1,
+      "lost_cancel": 161.8,
+      "lost_refund": 54.0,
+      "by_product": {
+        "Watercolor Pan Kit": 743.4,
+        "Glitter Gel Pen Set (24 ct)": 453.0,
+        "Embroidery Starter Kit": 302.1,
+        "Washi Tape Mega Pack": 284.4,
+        "Paint Marker 12 Pack": 192.0,
+        "Sticker Sheet Grab Bag": 137.1,
+        "Mini Easel Bundle": 130.9,
+        "Chunky Yarn 6 Pack": 66.0
+      }
+    },
+    {
+      "i": 2,
+      "start": "19:20",
+      "end": "19:30",
+      "gmv": 2341.65,
+      "orders": 95,
+      "units": 140,
+      "discount": 52.35,
+      "lost_cancel": 167.4,
+      "lost_refund": 110.1,
+      "by_product": {
+        "Watercolor Pan Kit": 819.0,
+        "Mini Easel Bundle": 306.0,
+        "Chunky Yarn 6 Pack": 298.1,
+        "Glitter Gel Pen Set (24 ct)": 265.8,
+        "Washi Tape Mega Pack": 209.25,
+        "Paint Marker 12 Pack": 208.0,
+        "Sticker Sheet Grab Bag": 121.5,
+        "Embroidery Starter Kit": 114.0
+      }
+    },
+    {
+      "i": 3,
+      "start": "19:30",
+      "end": "19:40",
+      "gmv": 3113.05,
+      "orders": 118,
+      "units": 172,
+      "discount": 54.95,
+      "lost_cancel": 114.7,
+      "lost_refund": 166.0,
+      "by_product": {
+        "Watercolor Pan Kit": 1260.0,
+        "Mini Easel Bundle": 476.0,
+        "Glitter Gel Pen Set (24 ct)": 386.4,
+        "Chunky Yarn 6 Pack": 302.5,
+        "Washi Tape Mega Pack": 267.3,
+        "Embroidery Starter Kit": 181.45,
+        "Paint Marker 12 Pack": 144.0,
+        "Sticker Sheet Grab Bag": 95.4
+      }
+    },
+    {
+      "i": 4,
+      "start": "19:40",
+      "end": "19:50",
+      "gmv": 2687.6,
+      "orders": 105,
+      "units": 161,
+      "discount": 33.4,
+      "lost_cancel": 56.0,
+      "lost_refund": 56.1,
+      "by_product": {
+        "Watercolor Pan Kit": 792.4,
+        "Mini Easel Bundle": 476.0,
+        "Chunky Yarn 6 Pack": 370.7,
+        "Paint Marker 12 Pack": 256.0,
+        "Glitter Gel Pen Set (24 ct)": 225.6,
+        "Washi Tape Mega Pack": 219.6,
+        "Sticker Sheet Grab Bag": 195.3,
+        "Embroidery Starter Kit": 152.0
+      }
+    },
+    {
+      "i": 5,
+      "start": "19:50",
+      "end": "20:00",
+      "gmv": 2364.1,
+      "orders": 103,
+      "units": 143,
+      "discount": 27.9,
+      "lost_cancel": 111.0,
+      "lost_refund": 354.65,
+      "by_product": {
+        "Watercolor Pan Kit": 683.2,
+        "Glitter Gel Pen Set (24 ct)": 451.2,
+        "Mini Easel Bundle": 408.0,
+        "Chunky Yarn 6 Pack": 286.0,
+        "Washi Tape Mega Pack": 166.5,
+        "Paint Marker 12 Pack": 144.0,
+        "Sticker Sheet Grab Bag": 130.2,
+        "Embroidery Starter Kit": 95.0
+      }
+    },
+    {
+      "i": 6,
+      "start": "20:00",
+      "end": "20:10",
+      "gmv": 2306.35,
+      "orders": 105,
+      "units": 146,
+      "discount": 54.65,
+      "lost_cancel": 97.0,
+      "lost_refund": 68.0,
+      "by_product": {
+        "Watercolor Pan Kit": 630.0,
+        "Glitter Gel Pen Set (24 ct)": 376.8,
+        "Mini Easel Bundle": 374.0,
+        "Paint Marker 12 Pack": 271.2,
+        "Washi Tape Mega Pack": 267.75,
+        "Chunky Yarn 6 Pack": 188.1,
+        "Sticker Sheet Grab Bag": 103.5,
+        "Embroidery Starter Kit": 95.0
+      }
+    },
+    {
+      "i": 7,
+      "start": "20:10",
+      "end": "20:20",
+      "gmv": 2681.25,
+      "orders": 107,
+      "units": 156,
+      "discount": 38.75,
+      "lost_cancel": 239.0,
+      "lost_refund": 236.0,
+      "by_product": {
+        "Watercolor Pan Kit": 911.4,
+        "Chunky Yarn 6 Pack": 481.8,
+        "Mini Easel Bundle": 408.0,
+        "Glitter Gel Pen Set (24 ct)": 240.0,
+        "Washi Tape Mega Pack": 193.05,
+        "Sticker Sheet Grab Bag": 174.6,
+        "Paint Marker 12 Pack": 158.4,
+        "Embroidery Starter Kit": 114.0
+      }
+    },
+    {
+      "i": 8,
+      "start": "20:20",
+      "end": "20:30",
+      "gmv": 2747.7,
+      "orders": 116,
+      "units": 176,
+      "discount": 21.3,
+      "lost_cancel": 159.6,
+      "lost_refund": 160.0,
+      "by_product": {
+        "Watercolor Pan Kit": 723.8,
+        "Glitter Gel Pen Set (24 ct)": 500.4,
+        "Chunky Yarn 6 Pack": 435.6,
+        "Mini Easel Bundle": 300.9,
+        "Paint Marker 12 Pack": 240.0,
+        "Sticker Sheet Grab Bag": 207.9,
+        "Washi Tape Mega Pack": 189.0,
+        "Embroidery Starter Kit": 150.1
+      }
+    },
+    {
+      "i": 9,
+      "start": "20:30",
+      "end": "20:40",
+      "gmv": 3219.55,
+      "orders": 152,
+      "units": 211,
+      "discount": 191.45,
+      "lost_cancel": 367.8,
+      "lost_refund": 239.0,
+      "by_product": {
+        "Watercolor Pan Kit": 835.8,
+        "Paint Marker 12 Pack": 567.2,
+        "Glitter Gel Pen Set (24 ct)": 484.8,
+        "Mini Easel Bundle": 477.7,
+        "Washi Tape Mega Pack": 299.25,
+        "Chunky Yarn 6 Pack": 220.0,
+        "Embroidery Starter Kit": 171.0,
+        "Sticker Sheet Grab Bag": 163.8
+      }
+    },
+    {
+      "i": 10,
+      "start": "20:40",
+      "end": "20:50",
+      "gmv": 3086.1,
+      "orders": 137,
+      "units": 196,
+      "discount": 204.9,
+      "lost_cancel": 38.15,
+      "lost_refund": 75.4,
+      "by_product": {
+        "Watercolor Pan Kit": 770.0,
+        "Paint Marker 12 Pack": 597.6,
+        "Glitter Gel Pen Set (24 ct)": 475.2,
+        "Mini Easel Bundle": 431.8,
+        "Chunky Yarn 6 Pack": 371.8,
+        "Sticker Sheet Grab Bag": 170.7,
+        "Embroidery Starter Kit": 152.0,
+        "Washi Tape Mega Pack": 117.0
+      }
+    },
+    {
+      "i": 11,
+      "start": "20:50",
+      "end": "21:00",
+      "gmv": 2010.8,
+      "orders": 87,
+      "units": 127,
+      "discount": 34.2,
+      "lost_cancel": 104.0,
+      "lost_refund": 254.8,
+      "by_product": {
+        "Watercolor Pan Kit": 550.2,
+        "Mini Easel Bundle": 433.5,
+        "Chunky Yarn 6 Pack": 232.1,
+        "Glitter Gel Pen Set (24 ct)": 226.8,
+        "Sticker Sheet Grab Bag": 188.1,
+        "Washi Tape Mega Pack": 179.1,
+        "Paint Marker 12 Pack": 144.0,
+        "Embroidery Starter Kit": 57.0
+      }
+    },
+    {
+      "i": 12,
+      "start": "21:00",
+      "end": "21:10",
+      "gmv": 2060.2,
+      "orders": 76,
+      "units": 123,
+      "discount": 15.8,
+      "lost_cancel": 157.2,
+      "lost_refund": 155.0,
+      "by_product": {
+        "Watercolor Pan Kit": 723.8,
+        "Glitter Gel Pen Set (24 ct)": 345.0,
+        "Mini Easel Bundle": 234.6,
+        "Chunky Yarn 6 Pack": 194.7,
+        "Paint Marker 12 Pack": 192.0,
+        "Washi Tape Mega Pack": 162.0,
+        "Embroidery Starter Kit": 112.1,
+        "Sticker Sheet Grab Bag": 96.0
+      }
+    },
+    {
+      "i": 13,
+      "start": "21:10",
+      "end": "21:20",
+      "gmv": 1804.45,
+      "orders": 83,
+      "units": 113,
+      "discount": 17.55,
+      "lost_cancel": 36.7,
+      "lost_refund": 134.0,
+      "by_product": {
+        "Watercolor Pan Kit": 361.2,
+        "Chunky Yarn 6 Pack": 349.8,
+        "Embroidery Starter Kit": 266.0,
+        "Glitter Gel Pen Set (24 ct)": 259.8,
+        "Mini Easel Bundle": 166.6,
+        "Paint Marker 12 Pack": 160.0,
+        "Washi Tape Mega Pack": 141.75,
+        "Sticker Sheet Grab Bag": 99.3
+      }
+    },
+    {
+      "i": 14,
+      "start": "21:20",
+      "end": "21:30",
+      "gmv": 1486.6,
+      "orders": 77,
+      "units": 98,
+      "discount": 20.4,
+      "lost_cancel": 86.35,
+      "lost_refund": 93.8,
+      "by_product": {
+        "Mini Easel Bundle": 336.6,
+        "Glitter Gel Pen Set (24 ct)": 320.4,
+        "Watercolor Pan Kit": 249.2,
+        "Chunky Yarn 6 Pack": 154.0,
+        "Washi Tape Mega Pack": 132.3,
+        "Paint Marker 12 Pack": 110.4,
+        "Sticker Sheet Grab Bag": 107.7,
+        "Embroidery Starter Kit": 76.0
+      }
+    },
+    {
+      "i": 15,
+      "start": "21:30",
+      "end": "21:40",
+      "gmv": 1896.45,
+      "orders": 91,
+      "units": 116,
+      "discount": 22.55,
+      "lost_cancel": 126.0,
+      "lost_refund": 91.65,
+      "by_product": {
+        "Watercolor Pan Kit": 476.0,
+        "Glitter Gel Pen Set (24 ct)": 344.4,
+        "Mini Easel Bundle": 306.0,
+        "Chunky Yarn 6 Pack": 282.7,
+        "Washi Tape Mega Pack": 192.15,
+        "Paint Marker 12 Pack": 169.6,
+        "Sticker Sheet Grab Bag": 70.5,
+        "Embroidery Starter Kit": 55.1
+      }
+    },
+    {
+      "i": 16,
+      "start": "21:40",
+      "end": "21:50",
+      "gmv": 2124.0,
+      "orders": 79,
+      "units": 117,
+      "discount": 22.0,
+      "lost_cancel": 241.0,
+      "lost_refund": 105.0,
+      "by_product": {
+        "Watercolor Pan Kit": 579.6,
+        "Mini Easel Bundle": 442.0,
+        "Glitter Gel Pen Set (24 ct)": 365.4,
+        "Chunky Yarn 6 Pack": 308.0,
+        "Paint Marker 12 Pack": 144.0,
+        "Embroidery Starter Kit": 131.1,
+        "Washi Tape Mega Pack": 79.2,
+        "Sticker Sheet Grab Bag": 74.7
+      }
+    },
+    {
+      "i": 17,
+      "start": "21:50",
+      "end": "22:00",
+      "gmv": 2423.2,
+      "orders": 97,
+      "units": 148,
+      "discount": 39.8,
+      "lost_cancel": 94.2,
+      "lost_refund": 200.0,
+      "by_product": {
+        "Watercolor Pan Kit": 697.2,
+        "Mini Easel Bundle": 408.0,
+        "Glitter Gel Pen Set (24 ct)": 343.2,
+        "Embroidery Starter Kit": 241.3,
+        "Washi Tape Mega Pack": 212.4,
+        "Paint Marker 12 Pack": 201.6,
+        "Chunky Yarn 6 Pack": 184.8,
+        "Sticker Sheet Grab Bag": 134.7
+      }
+    }
+  ],
+  "products": [
+    {
+      "name": "Watercolor Pan Kit",
+      "gmv": 12142.2,
+      "units": 440,
+      "orders": 312,
+      "discount": 177.8,
+      "refunded": 616.0,
+      "cancelled": 932.4
+    },
+    {
+      "name": "Glitter Gel Pen Set (24 ct)",
+      "gmv": 6299.4,
+      "units": 533,
+      "orders": 375,
+      "discount": 96.6,
+      "refunded": 367.2,
+      "cancelled": 307.2
+    },
+    {
+      "name": "Mini Easel Bundle",
+      "gmv": 6286.6,
+      "units": 187,
+      "orders": 127,
+      "discount": 71.4,
+      "refunded": 646.0,
+      "cancelled": 261.8
+    },
+    {
+      "name": "Chunky Yarn 6 Pack",
+      "gmv": 5078.7,
+      "units": 234,
+      "orders": 164,
+      "discount": 69.3,
+      "refunded": 374.0,
+      "cancelled": 213.4
+    },
+    {
+      "name": "Paint Marker 12 Pack",
+      "gmv": 4007.2,
+      "units": 272,
+      "orders": 189,
+      "discount": 344.8,
+      "refunded": 236.0,
+      "cancelled": 92.0
+    },
+    {
+      "name": "Washi Tape Mega Pack",
+      "gmv": 3427.2,
+      "units": 387,
+      "orders": 263,
+      "discount": 55.8,
+      "refunded": 229.5,
+      "cancelled": 198.0
+    },
+    {
+      "name": "Embroidery Starter Kit",
+      "gmv": 2560.25,
+      "units": 136,
+      "orders": 95,
+      "discount": 23.75,
+      "refunded": 38.0,
+      "cancelled": 336.3
+    },
+    {
+      "name": "Sticker Sheet Grab Bag",
+      "gmv": 2328.9,
+      "units": 397,
+      "orders": 276,
+      "discount": 53.1,
+      "refunded": 75.9,
+      "cancelled": 178.8
+    }
+  ],
+  "cleaning": [
+    {
+      "rule": "test_excluded",
+      "order_id": "KO-TEST1",
+      "detail": "TEST ORDER do not ship"
+    },
+    {
+      "rule": "duplicate_dropped",
+      "order_id": "KO-10301",
+      "detail": "exact duplicate row"
+    },
+    {
+      "rule": "price_cleaned",
+      "order_id": "KO-10700",
+      "detail": "'$6.00' -> 6.00"
+    },
+    {
+      "rule": "status_normalised",
+      "order_id": "KO-10900",
+      "detail": "' Completed ' -> 'completed'"
+    },
+    {
+      "rule": "qty_imputed",
+      "order_id": "KO-11100",
+      "detail": "qty '' -> 1 (line had price and no discount; 1 is the modal qty)"
+    },
+    {
+      "rule": "timestamp_fixed",
+      "order_id": "KO-11300",
+      "detail": "timestamp '11/14/2026 08:47 PM' parsed as %m/%d/%Y %I:%M %p, assumed ET"
+    }
+  ],
+  "cleaning_counts": {
+    "test_excluded": 1,
+    "duplicate_dropped": 1,
+    "price_cleaned": 1,
+    "status_normalised": 1,
+    "qty_imputed": 1,
+    "timestamp_fixed": 1
+  }
+}
