@@ -88,3 +88,7 @@ Its rules look for kinds of problems, not for these particular order IDs, so the
 - unknown statuses
 
 `build_dashboard_data.py` turns the same results into the data files in `output/dashboard/` that feed the interactive dashboard.
+
+## Dashboard code
+
+`dashboard/index.html` is the page code of the interactive recap dashboard: the 10-minute chart, new-buyer chart, product podium and tables. It is built for Claude's dashboard viewer, which provides the `dash` and `d3` objects and loads the data files in `output/dashboard/`, so it does not run on its own if opened directly in a browser.

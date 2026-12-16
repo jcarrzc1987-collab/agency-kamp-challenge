@@ -1,0 +1,359 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .kp { --ink: var(--color-fg); --mut: var(--color-fg-muted); font-family: var(--font-anthropic-sans); color: var(--ink); max-width: 1100px; margin: 0 auto; }
+  .kp-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); margin: 0 0 var(--cds-gap-xs); }
+  .kp-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.1; margin: 0 0 var(--cds-gap-md); }
+  .kp-lede { font-size: 18px; line-height: 1.5; max-width: 62ch; margin: 0 0 var(--cds-gap-xl); }
+  .kp-lede b, .kp-note b { font-weight: var(--cds-font-weight-medium); }
+  .kp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-xl); }
+  .kp-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .kp-tile .lab { font-size: var(--cds-font-size-caption); color: var(--mut); margin: 0 0 6px; }
+  .kp-tile { container-type: inline-size; min-width: 0; }
+  .kp-tile .val { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(20px, 15cqi, 32px); line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; margin: 0; }
+  .kp-tile .sub { font-size: var(--cds-font-size-caption); color: var(--mut); margin: 6px 0 0; }
+  .kp h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 24px; margin: 0 0 var(--cds-gap-xs); }
+  .kp h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .kp-sec { margin-bottom: var(--cds-gap-xl); }
+  .kp-cap { color: var(--mut); font-size: var(--cds-font-size-body); margin: 0 0 var(--cds-gap-md); max-width: 70ch; line-height: 1.45; }
+  .kp-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--mut); margin: 0 0 var(--cds-gap-sm); }
+  .kp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .kp-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .kp-chart { position: relative; min-height: 280px; }
+  .kp-chart.small { min-height: 150px; }
+  .kp-chart svg { display: block; width: 100%; overflow: visible; }
+  .kp-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+  .kp-chart .ann { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .kp-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); line-height: 1.45; min-width: 170px; z-index: 2; }
+  .kp-tip .t { font-weight: var(--cds-font-weight-medium); margin-bottom: 2px; }
+  .kp-tip .r { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+  .kp-tip .r span:first-child { color: var(--cds-text-secondary); }
+  .kp-podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); margin-bottom: var(--cds-gap-md); }
+  .kp-pod .rk { font-family: var(--font-anthropic-serif); font-size: 44px; line-height: 1; color: var(--mut); margin: 0 0 var(--cds-gap-sm); }
+  .kp-pod .nm { font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
+  .kp-pod { container-type: inline-size; min-width: 0; }
+  .kp-pod .g { font-family: var(--font-anthropic-serif); font-size: clamp(20px, 13cqi, 30px); white-space: nowrap; font-variant-numeric: tabular-nums; margin: 0; }
+  .kp-pod .meta { color: var(--mut); font-size: var(--cds-font-size-caption); margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+  .kp-bar { height: 6px; border-radius: 3px; background: var(--color-border-line); margin-top: 12px; overflow: hidden; }
+  .kp-bar i { display: block; height: 100%; border-radius: 3px; }
+  .kp-callout { border-left: 3px solid var(--color-warn); padding: 4px 0 4px var(--cds-pad-md); margin: 0 0 var(--cds-gap-md); line-height: 1.5; max-width: 75ch; }
+  .kp-tw { overflow-x: auto; }
+  .kp table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+  .kp th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--mut); font-size: var(--cds-font-size-caption); padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .kp td { padding: 9px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .kp td.n, .kp th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kp td.why { color: var(--mut); min-width: 260px; line-height: 1.4; }
+  .kp td.id { font-family: ui-monospace, monospace; font-size: 13px; white-space: nowrap; }
+  .kp-note { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xl); }
+  .kp-note ol { margin: 0; padding-left: 1.3em; display: grid; gap: var(--cds-gap-md); line-height: 1.55; max-width: 72ch; }
+  .kp-note li::marker { font-family: var(--font-anthropic-serif); color: var(--mut); }
+  .kp-note .sig { color: var(--mut); margin: var(--cds-gap-lg) 0 0; font-style: italic; }
+  .kp-def { display: grid; gap: var(--cds-gap-sm); line-height: 1.5; max-width: 75ch; margin: 0 0 var(--cds-gap-md); }
+  .kp details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+  .kp summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .kp pre { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  .kp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+</style>
+
+<div class="kp" data-read lang="en">
+  <p class="kp-eyebrow">KAMP Live · Sat Nov 14 · 7:00–10:00 PM ET</p>
+  <h1 class="kp-title" id="top">Three hours of craft TV, in 18 ten-minute blocks</h1>
+  <p class="kp-lede" id="takeaway">
+    The stream kept <b data-draw="fig" data-fmt="money0" data-source="summary" data-field="net_gmv" data-row="0">—</b> in sales after discounts.
+    The best ten minutes started at <b data-draw="fig" data-fmt="time" data-source="summary" data-field="peak_block" data-row="0">—</b>, when a 25%-off Paint Marker flash sale was running.
+    The last hour was the weakest: new buyers fell from about <b data-draw="fig" data-fmt="int" data-source="summary" data-field="new_buyers_per_block_first_2h" data-row="0">—</b> per block to <b data-draw="fig" data-fmt="int" data-source="summary" data-field="new_buyers_per_block_last_hour" data-row="0">—</b>.
+  </p>
+
+  <div class="kp-tiles">
+    <div class="kp-card kp-tile" id="tile-gmv" data-embeddable>
+      <p class="lab">Net GMV (completed orders, after discounts)</p>
+      <p class="val" data-draw="fig" data-fmt="money" data-source="summary" data-field="net_gmv" data-row="0">—</p>
+      <p class="sub"><span data-draw="fig" data-fmt="money0" data-source="summary" data-field="discounts" data-row="0">—</span> given away in discounts</p>
+    </div>
+    <div class="kp-card kp-tile" id="tile-orders">
+      <p class="lab">Orders kept</p>
+      <p class="val" data-draw="fig" data-fmt="int" data-source="summary" data-field="completed_orders" data-row="0">—</p>
+      <p class="sub"><span data-draw="fig" data-fmt="int" data-source="summary" data-field="buyers" data-row="0">—</span> buyers · <span data-draw="fig" data-fmt="int" data-source="summary" data-field="units" data-row="0">—</span> units</p>
+    </div>
+    <div class="kp-card kp-tile" id="tile-aov">
+      <p class="lab">Average order</p>
+      <p class="val" data-draw="fig" data-fmt="money" data-source="summary" data-field="aov" data-row="0">—</p>
+      <p class="sub"><span data-draw="fig" data-fmt="money0" data-source="summary" data-field="gmv_per_min" data-row="0">—</span> per minute on air</p>
+    </div>
+    <div class="kp-card kp-tile" id="tile-lost">
+      <p class="lab">Share of placed value cancelled or refunded</p>
+      <p class="val"><span data-draw="fig" data-fmt="pct" data-source="summary" data-field="cancel_refund_share_pct" data-row="0">—</span></p>
+      <p class="sub"><span data-draw="fig" data-fmt="money0" data-source="summary" data-field="cancelled_value" data-row="0">—</span> cancelled · <span data-draw="fig" data-fmt="money0" data-source="summary" data-field="refunded_value" data-row="0">—</span> refunded</p>
+    </div>
+  </div>
+
+  <section class="kp-sec kp-card" id="gmv-by-block" data-embeddable>
+    <h2>GMV for every 10-minute block</h2>
+    <p class="kp-cap">Each bar is the money kept from orders placed in that block. The faded cap is what was ordered but then cancelled or refunded. Times are Eastern, the stream's own clock. Tap or hover a bar for the detail.</p>
+    <div class="kp-legend">
+      <span><i class="kp-sw" data-sw="0"></i>Net GMV</span>
+      <span><i class="kp-sw" data-sw="1"></i>Flash sale running</span>
+      <span><i class="kp-sw" data-sw="muted"></i>Cancelled or refunded</span>
+    </div>
+    <div class="kp-chart dash-skeleton" data-draw="gmvChart" data-source="blocks"></div>
+    <div class="kp-tw" style="margin-top: var(--cds-gap-md)">
+      <details>
+        <summary>All 18 blocks as a table</summary>
+        <table data-source="blocks" data-row-key="block" style="margin-top: var(--cds-gap-sm)">
+          <thead><tr>
+            <th data-field="block">Start (ET)</th>
+            <th class="n" data-field="net_gmv">Net GMV</th>
+            <th class="n" data-field="orders">Orders</th>
+            <th class="n" data-field="units">Units</th>
+            <th class="n" data-field="discounts">Discounts</th>
+            <th class="n" data-field="cancelled_value">Cancelled</th>
+            <th class="n" data-field="refunded_value">Refunded</th>
+            <th data-field="top_product">Best seller</th>
+          </tr></thead>
+          <tbody data-draw="blockRows"></tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section class="kp-sec kp-card" id="new-buyers" data-embeddable>
+    <h2>New buyers stopped arriving after 8:50</h2>
+    <p class="kp-cap">First-time buyers per block: people placing their first order of the night. Sales in the last hour came mostly from people who had already bought.</p>
+    <div class="kp-chart small dash-skeleton" data-draw="buyerChart" data-source="blocks"></div>
+  </section>
+
+  <section class="kp-sec" id="top-products">
+    <h2>Top 3 products by GMV</h2>
+    <p class="kp-cap">Net GMV per product, same rules as above.</p>
+    <div class="kp-podium" data-draw="podium" data-source="products"></div>
+    <p class="kp-callout" id="tie-note">
+      Second and third are only <b data-draw="fig" data-fmt="money" data-source="summary" data-field="p2_p3_gap" data-row="0">—</b> apart.
+      If refunded orders counted as sales, the Mini Easel Bundle would pass the Gel Pens, because it had the highest refund rate of any product
+      (<span data-draw="fig" data-fmt="pct" data-source="summary" data-field="easel_refund_rate_pct" data-row="0">—</span> of placed value, against <span data-draw="fig" data-fmt="pct" data-source="summary" data-field="avg_refund_rate_pct" data-row="0">—</span> overall). Ranking 2 and 3 depends on how you treat refunds.
+    </p>
+    <div class="kp-card kp-tw">
+      <table data-source="products" data-row-key="product">
+        <thead><tr>
+          <th data-field="rank">#</th>
+          <th data-field="product">Product</th>
+          <th class="n" data-field="net_gmv">Net GMV</th>
+          <th class="n" data-field="share_pct">Share %</th>
+          <th class="n" data-field="units">Units</th>
+          <th class="n" data-field="refund_rate_pct">Refund %</th>
+          <th class="n" data-field="gmv_if_refunds_kept">GMV if refunds counted</th>
+        </tr></thead>
+        <tbody data-draw="prodRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kp-sec" id="host-note">
+    <h2>A note to the host: what to push next time</h2>
+    <div class="kp-note">
+      <ol>
+        <li><b>Open with the Watercolor Pan Kit.</b> It was the best seller in <span data-draw="fig" data-fmt="int" data-source="summary" data-field="top_blocks_led" data-row="0">—</span> of 18 blocks and brought in <span data-draw="fig" data-fmt="pct" data-source="summary" data-field="top_share_pct" data-row="0">—</span> of everything. The first block was the slowest of the night; lead with the hero product while people are arriving.</li>
+        <li><b>Run the flash sale again, but move it.</b> 25% off Paint Markers from <span data-draw="fig" data-fmt="time" data-source="summary" data-field="sale_start" data-row="0">—</span> to <span data-draw="fig" data-fmt="time" data-source="summary" data-field="sale_end" data-row="0">—</span> sold markers <span data-draw="fig" data-fmt="x" data-source="summary" data-field="sale_lift_x" data-row="0">—</span> faster than the rest of the night: <span data-draw="fig" data-fmt="int" data-source="summary" data-field="sale_units" data-row="0">—</span> units and <span data-draw="fig" data-fmt="money0" data-source="summary" data-field="sale_gmv" data-row="0">—</span> kept for <span data-draw="fig" data-fmt="money0" data-source="summary" data-field="sale_discount" data-row="0">—</span> in discounts. It ran when sales were already strong. Try it at 9:10–9:30, where sales dipped, to see whether it can lift a slow patch too.</li>
+        <li><b>Plan the third hour for regulars.</b> First-time buyers fell to about <span data-draw="fig" data-fmt="int" data-source="summary" data-field="new_buyers_per_block_last_hour" data-row="0">—</span> per block, and the third hour kept <span data-draw="fig" data-fmt="money0" data-source="summary" data-field="third_hour_gmv" data-row="0">—</span> against <span data-draw="fig" data-fmt="money0" data-source="summary" data-field="second_hour_gmv" data-row="0">—</span> in the second. Add-ons and bundles for people who already bought ("add yarn to your kit") fit that audience better than another first-timer pitch, or end at 2½ hours.</li>
+        <li><b>Show more of the Mini Easel Bundle before pushing it.</b> It is the most expensive item and a top-3 seller, but it had the highest refund rate. A closer look at what's in the box should keep more of those sales.</li>
+      </ol>
+      <p class="sig">These are patterns from one stream, not proof. Changing one thing at a time next stream will show what works.</p>
+    </div>
+  </section>
+
+  <section class="kp-sec" id="cleaning">
+    <h2>How the messy rows were handled</h2>
+    <div class="kp-def">
+      <p><b>GMV</b> here is quantity × unit price − discount, for orders whose final status is completed. Cancelled and refunded orders are left out of GMV because none of that money stayed. They still show on the chart and in the product table, so you can see what was lost.</p>
+      <p>If you count every order placed, cancelled and refunded ones included, the total is <b data-draw="fig" data-fmt="money0" data-source="summary" data-field="placed_gmv_incl_cancel_refund" data-row="0">—</b>. The difference between the two is the main judgment call. The other fixes move the total by less than $40.</p>
+    </div>
+    <div class="kp-card kp-tw">
+      <table data-source="cleaning" data-row-key="order_id">
+        <thead><tr>
+          <th data-field="order_id">Order</th>
+          <th data-field="issue">What was wrong</th>
+          <th data-field="decision">Decision</th>
+          <th data-field="reason">Why</th>
+          <th class="n" data-field="gmv_effect">Effect on GMV</th>
+        </tr></thead>
+        <tbody data-draw="cleanRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kp-sec" id="automation">
+    <details>
+      <summary>Make this recap automatic after every stream</summary>
+      <p class="kp-cap" style="margin-top: var(--cds-gap-sm)">Every number on this page comes from one script, <code>stream_recap.py</code>. Its code is in Sources. Point it at the next export and it writes the 10-minute GMV table, the product ranking and a cleaning log:</p>
+<pre>python3 stream_recap.py next-stream.csv --start 19:00 --hours 3 --out recap/</pre>
+      <p class="kp-cap">Its rules look for kinds of problems, not for these particular order IDs, so they work on a new file: exact duplicate rows, test orders, currency symbols, stray spaces and capitals in statuses, blank or zero quantities, timestamps in other formats, discounts larger than the line, orders outside the stream window, and unknown statuses. Each fix goes in the log, so the next file's problems get reported too. A scheduled task can run it when the export lands and refresh this page.</p>
+    </details>
+  </section>
+</div>
+
+<script>
+  window.kpFmt = {
+    money: (v) => d3.format('$,.2f')(+v),
+    money0: (v) => '$' + d3.format(',.0f')(+v),
+    int: (v) => d3.format(',')(Math.round(+v)),
+    pct: (v) => (+v).toFixed(1).replace(/\.0$/, '') + '%',
+    x: (v) => (+v).toFixed(1) + '×',
+    time: (v) => { const [h, m] = String(v).split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + ' ' + (h >= 12 ? 'PM' : 'AM'); },
+    short: (v) => { const [h, m] = String(v).split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0'); },
+  };
+  document.querySelectorAll('[data-sw]').forEach((s) => {
+    const k = s.getAttribute('data-sw');
+    s.style.background = k === 'muted' ? 'var(--cds-chart-muted)' : dash.colors[+k];
+  });
+
+  dash.draw('fig', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const row = d.data[+(el.dataset.row || 0)];
+    const v = row ? row[el.dataset.field] : null;
+    el.textContent = v == null ? '—' : (kpFmt[el.dataset.fmt] || String)(v);
+  });
+
+  function kpTip(el) {
+    const tip = document.createElement('div');
+    tip.className = 'kp-tip'; tip.hidden = true; el.appendChild(tip);
+    return {
+      show(x, y, title, rows) {
+        tip.replaceChildren();
+        const t = document.createElement('div'); t.className = 't'; t.textContent = title; tip.appendChild(t);
+        rows.forEach(([a, b]) => { const r = document.createElement('div'); r.className = 'r'; const s1 = document.createElement('span'); s1.textContent = a; const s2 = document.createElement('span'); s2.textContent = b; r.append(s1, s2); tip.appendChild(r); });
+        tip.hidden = false;
+        const w = tip.offsetWidth, W = el.clientWidth;
+        tip.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + 'px';
+        tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  }
+
+  dash.draw('gmvChart', (el) => {
+    const d = dash.data('blocks');
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The 10-minute data could not load.' : '—'; return; }
+    const rows = d.data.map((r) => ({ ...r, net: +r.net_gmv, lost: +r.cancelled_value + +r.refunded_value }));
+    const W = Math.max(300, el.clientWidth), H = 280, m = { t: 34, r: 8, b: 28, l: 52 };
+    const fmt = window.kpFmt;
+    const x = d3.scaleBand().domain(rows.map((r) => r.block)).range([m.l, W - m.r]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.net + r.lost) * 1.08]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Bar chart of net GMV in each 10-minute block from 7:00 to 10:00 PM Eastern, with the flash-sale blocks highlighted.');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => '$' + d3.format(',.0f')(v / 1000) + 'k').tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    const every = W < 520 ? 3 : W < 760 ? 2 : 1;
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickFormat((v, i) => (i % every ? '' : fmt.short(v))).tickSize(0).tickPadding(8))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    const avg = d3.mean(rows, (r) => r.net);
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(avg)).attr('y2', y(avg))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-dasharray', '4 4');
+    svg.append('text').attr('x', W - m.r).attr('y', y(avg) - 5).attr('text-anchor', 'end').text('block average');
+    const g = svg.append('g');
+    g.selectAll('rect.n').data(rows).join('rect').attr('class', 'n')
+      .attr('x', (r) => x(r.block)).attr('width', x.bandwidth()).attr('y', (r) => y(r.net)).attr('height', (r) => y(0) - y(r.net)).attr('rx', 2)
+      .style('fill', (r) => (r.flash_sale === 'yes' ? dash.colors[1] : dash.colors[0]));
+    g.selectAll('rect.l').data(rows).join('rect').attr('class', 'l')
+      .attr('x', (r) => x(r.block)).attr('width', x.bandwidth()).attr('y', (r) => y(r.net + r.lost)).attr('height', (r) => y(r.net) - y(r.net + r.lost))
+      .style('fill', 'var(--cds-chart-muted)').style('opacity', 0.55);
+    const fs = rows.filter((r) => r.flash_sale === 'yes');
+    if (fs.length) {
+      const x0 = x(fs[0].block), x1 = x(fs[fs.length - 1].block) + x.bandwidth();
+      const top = y(d3.max(fs, (r) => r.net + r.lost)) - 8;
+      svg.append('path').attr('d', `M${x0},${top + 4}V${top}H${x1}V${top + 4}`).style('fill', 'none').style('stroke', 'var(--color-fg)');
+      const lab = svg.append('text').attr('class', 'ann').attr('x', (x0 + x1) / 2).attr('y', top - 6).attr('text-anchor', 'middle').text('Paint Marker flash sale');
+      const bb = lab.node().getComputedTextLength();
+      if ((x0 + x1) / 2 + bb / 2 > W) lab.attr('text-anchor', 'end').attr('x', W - m.r);
+    }
+    const peak = rows.reduce((a, b) => (b.net > a.net ? b : a));
+    svg.append('text').attr('x', x(peak.block) + x.bandwidth() / 2).attr('y', y(peak.net) + 14).attr('text-anchor', 'middle')
+      .style('fill', 'var(--color-bg)').style('font-weight', 600).text(W < 520 ? '' : fmt.money0(peak.net));
+    const tip = kpTip(el);
+    g.selectAll('rect.hit').data(rows).join('rect').attr('class', 'hit')
+      .attr('x', (r) => x(r.block) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+      .style('fill', 'transparent').style('cursor', 'pointer')
+      .on('pointerenter pointermove', (ev, r) => {
+        tip.show(x(r.block) + x.bandwidth() / 2, y(r.net + r.lost), `${fmt.time(r.block)}–${fmt.short(r.end)} ET`, [
+          ['Net GMV', fmt.money(r.net)], ['Orders', fmt.int(r.orders)], ['Discounts', fmt.money(r.discounts)],
+          ['Cancelled', fmt.money(r.cancelled_value)], ['Refunded', fmt.money(r.refunded_value)],
+          ['Best seller', r.top_product.replace(' (24 ct)', '')]]);
+      })
+      .on('pointerleave', () => tip.hide());
+  });
+
+  dash.draw('buyerChart', (el) => {
+    const d = dash.data('blocks');
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'The buyer data could not load.' : '—'; return; }
+    const rows = d.data.map((r) => ({ block: r.block, n: +r.new_buyers }));
+    const W = Math.max(300, el.clientWidth), H = 150, m = { t: 18, r: 8, b: 26, l: 52 };
+    const fmt = window.kpFmt;
+    const x = d3.scaleBand().domain(rows.map((r) => r.block)).range([m.l, W - m.r]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.n)]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Bar chart of first-time buyers per 10-minute block, falling sharply after 8:50 PM.');
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').style('stroke', 'var(--cds-chart-grid)'));
+    const every = W < 520 ? 3 : W < 760 ? 2 : 1;
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).tickFormat((v, i) => (i % every ? '' : fmt.short(v))).tickSize(0).tickPadding(8))
+      .call((g) => g.select('.domain').style('stroke', 'var(--cds-chart-axis)'));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => x(r.block)).attr('width', x.bandwidth()).attr('y', (r) => y(r.n)).attr('height', (r) => y(0) - y(r.n)).attr('rx', 2)
+      .style('fill', (r) => (r.block >= '20:50' ? 'var(--cds-chart-muted)' : dash.colors[2]));
+    if (W >= 520) svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('x', (r) => x(r.block) + x.bandwidth() / 2).attr('y', (r) => y(r.n) - 4).attr('text-anchor', 'middle').text((r) => r.n);
+  });
+
+  dash.draw('podium', (el) => {
+    const d = dash.data('products');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Product data could not load.' : '—'; return; }
+    const fmt = window.kpFmt, top = d.data.slice(0, 3), max = +top[0].net_gmv;
+    top.forEach((p, i) => {
+      const where = 'product=' + encodeURIComponent(p.product);
+      const c = document.createElement('div'); c.className = 'kp-card kp-pod';
+      const mk = (tag, cls, field, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (field) { e.dataset.source = 'products'; e.dataset.field = field; e.dataset.where = where; } e.textContent = text; return e; };
+      c.append(mk('p', 'rk', null, '#' + p.rank));
+      c.append(mk('p', 'nm', 'product', p.product));
+      c.append(mk('p', 'g', 'net_gmv', fmt.money(p.net_gmv)));
+      const meta = document.createElement('p'); meta.className = 'meta';
+      meta.append(mk('span', null, 'share_pct', fmt.pct(p.share_pct)), document.createTextNode(' of GMV · '), mk('span', null, 'units', fmt.int(p.units)), document.createTextNode(' units'));
+      c.append(meta);
+      const bar = document.createElement('div'); bar.className = 'kp-bar';
+      const fill = document.createElement('i'); fill.style.width = (100 * p.net_gmv / max) + '%'; fill.style.background = dash.colors[0];
+      bar.append(fill); c.append(bar);
+      el.append(c);
+    });
+  });
+
+  function kpRows(tb, rows, cols) {
+    tb.replaceChildren();
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      cols.forEach(([f, cls, fmtr]) => { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = fmtr ? fmtr(r[f]) : r[f]; tr.append(td); });
+      tb.append(tr);
+    });
+  }
+  dash.draw('blockRows', (tb) => {
+    const d = dash.data('blocks'), f = window.kpFmt;
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    kpRows(tb, d.data, [['block'], ['net_gmv', 'n', f.money], ['orders', 'n', f.int], ['units', 'n', f.int], ['discounts', 'n', f.money], ['cancelled_value', 'n', f.money], ['refunded_value', 'n', f.money], ['top_product']]);
+  });
+  dash.draw('prodRows', (tb) => {
+    const d = dash.data('products'), f = window.kpFmt;
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    kpRows(tb, d.data, [['rank'], ['product'], ['net_gmv', 'n', f.money], ['share_pct', 'n', f.pct], ['units', 'n', f.int], ['refund_rate_pct', 'n', f.pct], ['gmv_if_refunds_kept', 'n', f.money]]);
+  });
+  dash.draw('cleanRows', (tb) => {
+    const d = dash.data('cleaning'), f = window.kpFmt;
+    if (d.status !== 'ok') { tb.replaceChildren(); return; }
+    kpRows(tb, d.data, [['order_id', 'id'], ['issue'], ['decision'], ['reason', 'why'], ['gmv_effect', 'n', (v) => (+v < 0 ? '−' : '+') + f.money(Math.abs(+v))]]);
+  });
+</script>
